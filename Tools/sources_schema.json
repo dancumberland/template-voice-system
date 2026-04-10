@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["client", "episodes"],
+  "properties": {
+    "client": { "type": "string" },
+    "project": { "type": "string" },
+    "created": { "type": "string", "format": "date" },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "show", "url", "method", "filename"],
+        "properties": {
+          "id": { "type": "string" },
+          "date": { "type": "string" },
+          "show": { "type": "string" },
+          "host": { "type": "string" },
+          "platform": { "enum": ["youtube", "spotify", "apple", "buzzsprout", "podbean", "iheart", "website", "linkedin", "instagram"] },
+          "url": { "type": "string", "format": "uri" },
+          "method": { "enum": ["yt-dlp", "rss-lookup", "buzzsprout-direct", "podbean-direct", "web-scrape", "manual"] },
+          "filename": { "type": "string" },
+          "status": { "enum": ["pending", "downloaded", "transcribed", "extracted"] },
+          "priority": { "enum": ["high", "medium", "low"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
